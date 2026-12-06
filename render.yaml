@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: proofline
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_VERSION
+        value: "24.22.1"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: proofline-postgres
+          property: connectionString
+      - key: PROOFLINE_SETUP_KEY
+        generateValue: true
+
+databases:
+  - name: proofline-postgres
+    databaseName: proofline
+    plan: free
+    region: singapore
+    ipAllowList: []
